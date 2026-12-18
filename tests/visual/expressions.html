@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>body{font-family:sans-serif;background:#f8e6d2;margin:12px}table{border-collapse:collapse}td{padding:4px;text-align:center;font-size:12px;color:#5a3f30}canvas{display:block;background:#fff6ea;border-radius:12px}</style>
+<script src="../../static/cat-art.js"></script>
+<table id="t"></table>
+<script>
+const kinds=[['orange',false],['tabby',false],['calico',false],['cream',false],['manager',true]];
+const t=document.getElementById('t'); const head=t.insertRow(); head.insertCell().textContent='';
+CatArt.MOODS.forEach(m=>head.insertCell().textContent=m);
+kinds.forEach(([k,mgr])=>{const r=t.insertRow(); r.insertCell().textContent=k; CatArt.MOODS.forEach(m=>{const cv=CatArt.drawPortrait(k==='manager'?'tabby':k,m,104,mgr); r.insertCell().appendChild(cv);});});
+</script>

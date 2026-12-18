@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>harness</title>
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<main class="app-shell">
+<section id="setup-screen" class="setup-card">
+  <div class="setup-art"><div class="big-dessert">🍰</div></div>
+  <div class="setup-copy"><h2>偷點心<em>大作戰</em></h2>
+    <div class="player-count-picker"><label for="player-count">選擇玩家人數</label><select id="player-count"><option value="2">2 人</option><option value="3" selected>3 人</option><option value="4">4 人</option></select></div>
+    <div class="name-fields" id="name-fields"></div><button id="start-btn" class="primary-btn">開始偷點心</button></div>
+</section>
+<section id="game-screen" class="hidden">
+  <div class="game-heading"><h2>後廚</h2><div class="round-chip">第 <strong id="round-number">1</strong> 回合</div></div>
+  <div class="kitchen-scene"><div id="three-scene" class="three-scene"></div><div class="board-wrap" id="board-fallback"><div id="board" class="board-grid"></div></div><div id="plates-area" class="plates-area"></div></div>
+  <div class="control-row">
+    <div class="turn-card"><div id="turn-cat" class="turn-cat"></div><div><strong id="turn-name"></strong><small id="turn-hint"></small></div></div>
+    <div class="dice-panel"><div id="dice-face" class="dice">?</div><button id="roll-btn" class="primary-btn dice-btn">擲骰子</button></div>
+    <div class="event-card"><div class="event-icon">📣</div><p id="last-event"></p></div>
+  </div>
+  <section class="players-section"><div id="player-cards" class="player-cards"></div></section>
+</section>
+<div id="modal" class="modal hidden"><div class="modal-card"><div id="modal-stamp" class="modal-stamp"></div><div id="modal-eyebrow" class="eyebrow"></div><h2 id="modal-title"></h2><p id="modal-text"></p><div id="modal-actions" class="modal-actions"></div></div></div>
+<div id="finish-screen" class="finish-screen hidden"><div class="finish-cat">🐈</div><h2 id="winner-text"></h2><div id="final-ranking" class="final-ranking"></div></div>
+<div id="toast" class="toast hidden"></div>
+</main>
+<script src="/harness/stub3d.js"></script>
+<script src="/harness/game.harness.js"></script>
+<script src="/static/cat-art.js"></script>
+<script src="/static/game-v41.js"></script>
+</body></html>

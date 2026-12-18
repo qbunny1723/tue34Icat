@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1dc">
+  <title>偷點心大作戰｜貓咪咖啡廳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <div class="brand-mark">🐾</div>
+    <div><div class="eyebrow">THE SECRET PASTRY RAID</div><h1>偷點心大作戰</h1></div>
+    <div class="top-pill"><span class="live-dot"></span> 後廚秘密行動中</div>
+  </header>
+
+  <main class="app-shell">
+    <section id="setup-screen" class="setup-card">
+      <div class="setup-art"><div class="steam steam-a"></div><div class="steam steam-b"></div><div class="big-dessert">🍩</div><span class="sparkle s1">✦</span><span class="sparkle s2">✧</span></div>
+      <div class="setup-copy">
+        <div class="eyebrow">WELCOME, LITTLE THIEVES</div>
+        <h2>店長不在？<br><em>點心大作戰</em>開始！</h2>
+        <p>趁海盜店長轉身的時候，偷偷溜進後廚。2～4 隻貓咪一起出動，誰能帶著最多甜點滿載而歸？</p>
+        <div class="player-count-picker">
+          <label for="player-count">選擇玩家人數</label>
+          <select id="player-count"><option value="2">2 人</option><option value="3" selected>3 人</option><option value="4">4 人</option></select>
+        </div>
+        <div class="name-fields" id="name-fields"></div>
+        <button id="start-btn" class="primary-btn">推開後廚門，開始遊戲 <span>→</span></button>
+        <div class="rule-note">🎲 特製骰子：1、2、3 點各出現兩面　·　每隻貓咪 2 張拿取卡、1 張躲藏卡</div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="hidden">
+      <button id="skip-intro-btn" class="secondary-btn skip-intro-btn hidden" type="button">跳過開場</button>
+      <div class="game-heading">
+        <div><div class="eyebrow">BACK KITCHEN · SECRET MISSION</div><h2>甜點就在眼前，<em>小心店長！</em></h2></div>
+        <div class="heading-actions"><div class="round-chip">第 <strong id="round-number">1</strong> 回合</div><button id="quit-btn" class="secondary-btn quit-btn" type="button" title="結束這一局，回到開始畫面">🚪 退出遊戲</button></div>
+      </div>
+
+      <div class="kitchen-scene">
+        <div class="scene-label"><span>✦</span> 廚房備料桌 <span>✦</span></div>
+        <div class="kitchen-backdrop" aria-hidden="true">
+          <div class="shelf"><span>☕</span><span>🫖</span><span>🥛</span><span>🍯</span></div>
+          <div class="fridge"><div class="fridge-top">FRESH</div><div class="fridge-handle"></div><div class="fridge-note">今日甜點<br>請勿偷吃！</div></div>
+          <div class="oven"><div class="oven-knobs">●　●　●</div><div class="oven-window">♨</div></div>
+          <div class="door"><div class="door-sign">店長專用</div><div class="door-knob"></div></div>
+          <div class="counter-shadow"></div>
+        </div>
+        <div id="three-scene" class="three-scene" aria-label="3D 咖啡廳後廚與十五格遊戲棋盤">
+          <div class="three-scene-hud"><span>✦ 3D 後廚場景</span><span>備料桌・甜點路線・貓咪小隊</span></div>
+          <div id="three-loading" class="three-loading">正在準備貓咪的後廚秘密基地…</div>
+        </div>
+        <div class="board-wrap" id="board-fallback">
+          <div class="board-topline"><span>START</span><span>15 格冒險路線</span><span>FINISH</span></div>
+          <div id="board" class="board-grid" aria-label="十五格遊戲地圖"></div>
+          <div class="danger-line"><span>⚠ 店長警戒區：第 1–8 格</span><span>安全區：第 9–15 格</span></div>
+        </div>
+        <div class="plates-area" id="plates-area"></div>
+      </div>
+
+      <section class="control-row">
+        <div class="turn-card"><div class="turn-cat" id="turn-cat">🐈</div><div><div class="eyebrow">NOW IT'S YOUR TURN</div><strong id="turn-name">橘橘</strong><small id="turn-hint">準備好偷點心了嗎？</small></div></div>
+        <div class="dice-panel"><div class="dice" id="dice-face"><span>?</span></div><button id="roll-btn" class="primary-btn dice-btn">🎲 擲骰子</button></div>
+        <div class="event-card"><div class="event-icon">📜</div><div><div class="eyebrow">MISSION LOG</div><p id="last-event">貓咪小隊偷偷溜進後廚！</p></div></div>
+      </section>
+
+      <section class="players-section">
+        <div class="section-title"><div><div class="eyebrow">YOUR CREW</div><h3>貓咪小隊狀態</h3></div><span class="mini-note">每隻貓咪最多可偷取 2 份甜點</span></div>
+        <div id="player-cards" class="player-cards"></div>
+      </section>
+
+      <section class="legend-row">
+        <span><i class="legend-dot dessert-dot"></i>甜點格</span><span><i class="legend-dot alarm-dot"></i>店長警報</span><span><i class="legend-dot box-dot"></i>破紙箱</span><span><i class="legend-dot finish-dot"></i>終點</span>
+      </section>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card"><div class="modal-stamp" id="modal-stamp">🍰</div><div class="eyebrow" id="modal-eyebrow">A SWEET CHOICE</div><h2 id="modal-title">發現甜點！</h2><p id="modal-text"></p><div id="modal-actions" class="modal-actions"></div></div>
+  </div>
+
+  <div id="finish-screen" class="finish-screen hidden">
+    <div class="finish-confetti">✦　✧　✦　✧　✦</div><div class="finish-cat">😽</div><div class="eyebrow">MISSION COMPLETE</div><h2>肚子飽飽，滿載而歸！</h2><p id="winner-text"></p><div id="final-ranking" class="final-ranking"></div><div class="finish-actions"><button id="replay-btn" class="primary-btn">再玩一次 ↻</button><button id="exit-btn" class="secondary-btn">退出遊戲</button></div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <!-- 本機 CSS 3D 場景為預設主場景，不依賴 CDN、WebGL 或外部模組。 -->
+  <script src="{{ url_for('static', filename='scene3d-fallback.js') }}"></script>
+  <script src="{{ url_for('static', filename='game.js') }}"></script>
+  <!-- V4.1：共用貓咪繪圖（3D 臉部與頁面頭像一致）與流程修正層，必須放在 game.js 之後 -->
+  <script src="{{ url_for('static', filename='cat-art.js') }}"></script>
+  <script src="{{ url_for('static', filename='game-v41.js') }}"></script>
+  <!-- V4.0/V4.1：Three.js WebGL 場景（運鏡、光影、特效）。載入失敗時自動保留上面的 CSS 3D 場景。 -->
+  <script type="module" src="{{ url_for('static', filename='scene3d.js') }}"></script>
+  <script>
+    // V5.0／V6.2：分數卡在標題列，擲骰子疊在 3D 畫面下方，不用往下捲
+    (() => {
+      const scene = document.querySelector('.kitchen-scene');
+      const crew = document.querySelector('.players-section');
+      const controls = document.querySelector('.control-row');
+      if (!scene || !crew || !controls) return;
+      scene.classList.add('hud-layout');
+      crew.classList.add('hud-crew'); controls.classList.add('hud-controls');
+      // V6.2：貓咪的分數卡放到最上面標題列（偷點心大作戰旁邊的空位），不擋 3D 畫面；骰子區留在畫面下方
+      const topbar = document.querySelector('.topbar');
+      topbar.insertBefore(crew, topbar.querySelector('.top-pill'));
+      scene.append(controls);
+    })();
+    // V4.5：遊戲中途也可以退出（之前只能玩到結束畫面才有退出按鈕）
+    document.querySelector('#quit-btn').addEventListener('click', async () => {
+      if (!confirm('確定要退出這一局嗎？目前的進度不會保留。')) return;
+      try { await fetch('/api/quit', { method: 'POST' }); } catch (_) {}
+      if (typeof hideModal === 'function') { try { hideModal(); } catch (_) {} }
+      if (typeof resetToSetup === 'function') resetToSetup(); else location.reload();
+    });
+  </script>
+</body>
+</html>
